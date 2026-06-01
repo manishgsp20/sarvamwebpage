@@ -46,11 +46,195 @@
           </div>
         </nav>
 
-        <!-- MOBILE NAV -->
+        <!-- DROPDOWN PANELS — inside nav-pill, expand it downward -->
+
+        <!-- Platform Dropdown -->
+        <div class="nav-dropdown" id="dropdown-platform" aria-hidden="true">
+          <div class="dropdown-inner">
+            <div class="dropdown-left">
+              <p class="dropdown-category">PRODUCTS</p>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Sarvam Samvaad</span>
+                  <span class="dropdown-item-desc">Conversational AI</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 21V9" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Sarvam Studio</span>
+                  <span class="dropdown-item-desc">Content Transformation</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Sarvam Akshar</span>
+                  <span class="dropdown-item-desc">Document Digitisation</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Sarvam Arya</span>
+                  <span class="dropdown-item-desc">AI for Work</span>
+                </div>
+              </a>
+            </div>
+            <div class="dropdown-right">
+              <a href="https://dashboard.sarvam.ai/" target="_blank" class="dropdown-featured">
+                <div class="dropdown-featured-img">
+                  <span class="featured-img-text">Dashboard</span>
+                </div>
+                <div class="dropdown-featured-body">
+                  <h4 class="dropdown-featured-title">Sarvam Dashboard</h4>
+                  <p class="dropdown-featured-desc">Build with India's most accurate AI APIs. Access Text to Speech, Speech to Text, Translation, and Vision from a single dashboard.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Developers Dropdown -->
+        <div class="nav-dropdown" id="dropdown-developers" aria-hidden="true">
+          <div class="dropdown-inner dropdown-inner-dev">
+            <div class="dropdown-left">
+              <p class="dropdown-category">APIS</p>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Text to Speech</span>
+                  <span class="dropdown-item-desc">22 Indian languages</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Speech to Text</span>
+                  <span class="dropdown-item-desc">Real-time transcription</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Translation</span>
+                  <span class="dropdown-item-desc">Neural machine translation</span>
+                </div>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="dropdown-item-text">
+                  <span class="dropdown-item-name">Models</span>
+                  <span class="dropdown-item-desc">Sarvam-2B &amp; more</span>
+                </div>
+              </a>
+            </div>
+            <div class="dropdown-right dropdown-right-dev">
+              <a href="#" class="dropdown-featured dropdown-featured-blue">
+                <div class="dropdown-featured-img dropdown-featured-img-blue">
+                  <span class="featured-img-text">API Docs</span>
+                </div>
+                <div class="dropdown-featured-body">
+                  <h4 class="dropdown-featured-title">Documentation</h4>
+                  <p class="dropdown-featured-desc">Explore guides, API references, and sample code to start building with Sarvam in minutes.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resources Dropdown -->
+        <div class="nav-dropdown" id="dropdown-resources" aria-hidden="true">
+          <div class="dropdown-inner dropdown-inner-resources">
+            <div class="dropdown-left">
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="dropdown-item-name">Blog</span>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <span class="dropdown-item-name">Customer Stories</span>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="dropdown-item-name">Partnerships</span>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="dropdown-item-name">Events</span>
+              </a>
+            </div>
+            <!-- Featured card 1 -->
+            <div class="dropdown-res-card">
+              <a href="#" class="res-featured">
+                <div class="res-featured-img res-featured-img-green"><span class="res-featured-img-text">Sovereign<br>Models</span></div>
+                <div class="res-featured-footer"><span class="res-featured-title">Sovereign Models</span><span class="res-featured-arrow">↗</span></div>
+              </a>
+            </div>
+            <!-- Featured card 2 -->
+            <div class="dropdown-res-card">
+              <a href="#" class="res-featured">
+                <div class="res-featured-img res-featured-img-blue"><div class="tata-logo"><div class="tata-logo-bar"></div><span class="tata-logo-text">TATA CAPITAL</span></div></div>
+                <div class="res-featured-footer"><span class="res-featured-title">Tata Capital x Sarvam</span><span class="res-featured-arrow">↗</span></div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company Dropdown -->
+        <div class="nav-dropdown" id="dropdown-company" aria-hidden="true">
+          <div class="dropdown-inner dropdown-inner-narrow">
+            <div class="dropdown-left">
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="dropdown-item-name">About Us</span>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="dropdown-item-name">Careers</span>
+              </a>
+              <a href="#" class="dropdown-item">
+                <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <span class="dropdown-item-name">Contact Us</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Nav -->
         <nav class="nav-mobile">
-          <a href="#" class="nav-logo">
-            <span class="logo-text">sarvam</span>
-          </a>
+          <a href="#" class="nav-logo"><span class="logo-text">sarvam</span></a>
           <div class="nav-mobile-right">
             <button class="btn-light btn-sm">Sign up</button>
             <button class="hamburger" id="hamburger" aria-label="Toggle menu">
@@ -58,210 +242,10 @@
             </button>
           </div>
         </nav>
-      </div>
-
-      <!-- DROPDOWN PANELS (rendered inside header-inner, below pill) -->
-
-      <!-- Platform Dropdown — 600px, 2-col: products + dashboard card -->
-      <div class="nav-dropdown" id="dropdown-platform" aria-hidden="true">
-        <div class="dropdown-inner">
-          <div class="dropdown-left">
-            <p class="dropdown-category">PRODUCTS</p>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Sarvam Samvaad</span>
-                <span class="dropdown-item-desc">Conversational AI</span>
-              </div>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 21V9" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Sarvam Studio</span>
-                <span class="dropdown-item-desc">Content Transformation</span>
-              </div>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Sarvam Akshar</span>
-                <span class="dropdown-item-desc">Document Digitisation</span>
-              </div>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Sarvam Arya</span>
-                <span class="dropdown-item-desc">AI for Work</span>
-              </div>
-            </a>
-          </div>
-          <div class="dropdown-right">
-            <a href="https://dashboard.sarvam.ai/" target="_blank" class="dropdown-featured">
-              <div class="dropdown-featured-img">
-                <span class="featured-img-text">Dashboard</span>
-              </div>
-              <div class="dropdown-featured-body">
-                <h4 class="dropdown-featured-title">Sarvam Dashboard</h4>
-                <p class="dropdown-featured-desc">Build with India's most accurate AI APIs. Access Text to Speech, Speech to Text, Translation, and Vision from a single dashboard.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Developers Dropdown — 400px, 2-col: APIs + API Docs card -->
-      <div class="nav-dropdown" id="dropdown-developers" aria-hidden="true">
-        <div class="dropdown-inner dropdown-inner-dev">
-          <div class="dropdown-left">
-            <p class="dropdown-category">APIS</p>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Text to Speech</span>
-                <span class="dropdown-item-desc">22 Indian languages</span>
-              </div>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Speech to Text</span>
-                <span class="dropdown-item-desc">Real-time transcription</span>
-              </div>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Translation</span>
-                <span class="dropdown-item-desc">Neural machine translation</span>
-              </div>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="dropdown-item-text">
-                <span class="dropdown-item-name">Models</span>
-                <span class="dropdown-item-desc">Sarvam-2B &amp; more</span>
-              </div>
-            </a>
-          </div>
-          <div class="dropdown-right dropdown-right-dev">
-            <a href="#" class="dropdown-featured dropdown-featured-blue">
-              <div class="dropdown-featured-img dropdown-featured-img-blue">
-                <span class="featured-img-text">API Docs</span>
-              </div>
-              <div class="dropdown-featured-body">
-                <h4 class="dropdown-featured-title">Documentation</h4>
-                <p class="dropdown-featured-desc">Explore guides, API references, and sample code to start building with Sarvam in minutes.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Resources Dropdown — 800px, 3-col: items + 2 featured cards -->
-      <div class="nav-dropdown" id="dropdown-resources" aria-hidden="true">
-        <div class="dropdown-inner dropdown-inner-resources">
-          <div class="dropdown-left">
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <span class="dropdown-item-name">Blog</span>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              </div>
-              <span class="dropdown-item-name">Customer Stories</span>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <span class="dropdown-item-name">Partnerships</span>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <span class="dropdown-item-name">Events</span>
-            </a>
-          </div>
-
-          <!-- Featured card 1: Sovereign Models (green gradient) -->
-          <div class="dropdown-res-card">
-            <a href="#" class="res-featured">
-              <div class="res-featured-img res-featured-img-green">
-                <span class="res-featured-img-text">Sovereign<br>Models</span>
-              </div>
-              <div class="res-featured-footer">
-                <span class="res-featured-title">Sovereign Models</span>
-                <span class="res-featured-arrow">↗</span>
-              </div>
-            </a>
-          </div>
-
-          <!-- Featured card 2: Tata Capital x Sarvam (blue) -->
-          <div class="dropdown-res-card">
-            <a href="#" class="res-featured">
-              <div class="res-featured-img res-featured-img-blue">
-                <div class="tata-logo">
-                  <div class="tata-logo-bar"></div>
-                  <span class="tata-logo-text">TATA CAPITAL</span>
-                </div>
-              </div>
-              <div class="res-featured-footer">
-                <span class="res-featured-title">Tata Capital x Sarvam</span>
-                <span class="res-featured-arrow">↗</span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Company Dropdown — 260px, 1-col list -->
-      <div class="nav-dropdown" id="dropdown-company" aria-hidden="true">
-        <div class="dropdown-inner dropdown-inner-narrow">
-          <div class="dropdown-left">
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <span class="dropdown-item-name">About Us</span>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <span class="dropdown-item-name">Careers</span>
-            </a>
-            <a href="#" class="dropdown-item">
-              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
-              </div>
-              <span class="dropdown-item-name">Contact Us</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      </div><!-- /nav-pill -->
 
     </div><!-- /header-inner -->
+
 
 
     <!-- Mobile Menu -->
@@ -558,22 +542,14 @@
 
     <!-- SECTION 4: STATS -->
     <section class="stats-section" id="stats">
-      <div class="section-container">
-        <div class="stats-heading" data-reveal>
-          <span class="section-label">Scale</span>
-          <h2 class="section-title">Built for population-scale impact</h2>
-        </div>
-        <div class="stats-grid" data-reveal>
-          <div class="stat-card"><div class="stat-card-num">1B+</div><div class="stat-card-label">Indians who can now access AI in their native language</div></div>
-          <div class="stat-divider"></div>
-          <div class="stat-card"><div class="stat-card-num">22</div><div class="stat-card-label">Scheduled Indian languages supported across the platform</div></div>
-          <div class="stat-divider"></div>
-          <div class="stat-card"><div class="stat-card-num">10M+</div><div class="stat-card-label">API calls served monthly by Sarvam's infrastructure</div></div>
-          <div class="stat-divider"></div>
-          <div class="stat-card"><div class="stat-card-num">100+</div><div class="stat-card-label">Enterprises and government organizations building with Sarvam</div></div>
-        </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-num">1B+</div><div class="stat-card-label">Indians reached</div></div>
+        <div class="stat-card"><div class="stat-card-num">22</div><div class="stat-card-label">Indian languages</div></div>
+        <div class="stat-card"><div class="stat-card-num">10M+</div><div class="stat-card-label">API calls / month</div></div>
+        <div class="stat-card"><div class="stat-card-num">100+</div><div class="stat-card-label">Enterprise clients</div></div>
       </div>
     </section>
+
 
     <!-- SECTION 5: CTA -->
     <section class="cta-section" id="cta" data-reveal>
@@ -596,12 +572,9 @@
 
   <!-- FOOTER -->
   <footer class="site-footer" id="footer">
-    <!-- Animated circular gradient glow — grows from bottom on scroll -->
     <div class="footer-glow" aria-hidden="true">
       <div class="footer-glow-inner"></div>
     </div>
-    <!-- Grid mesh overlay -->
-    <div class="footer-grid-mesh" aria-hidden="true"></div>
     <div class="footer-container">
         <div class="footer-top">
           <!-- Brand -->

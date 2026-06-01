@@ -40,8 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ── NAV DROPDOWN (hover mega-menu) ──────────────────────
-  // Each .nav-btn[data-dropdown] controls a #dropdown-{key} panel.
-  // Hovering triggers open; leaving both button AND panel closes it.
+  // Dropdowns live INSIDE nav-pill; pill expands via CSS max-height.
+  // JS only toggles .open on the panel and .has-open-dropdown on the pill.
 
   const navBtns = document.querySelectorAll('.nav-btn[data-dropdown]');
   let   activeDropdown = null;
@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close any other open dropdown
     if (activeDropdown && activeDropdown !== key) {
-      const prev = document.getElementById('dropdown-' + activeDropdown);
+      const prev    = document.getElementById('dropdown-' + activeDropdown);
       const prevBtn = document.querySelector(`.nav-btn[data-dropdown="${activeDropdown}"]`);
       if (prev)    { prev.classList.remove('open'); prev.setAttribute('aria-hidden', 'true'); }
       if (prevBtn) { prevBtn.classList.remove('active'); prevBtn.setAttribute('aria-expanded', 'false'); }
@@ -62,18 +62,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const panel = document.getElementById('dropdown-' + key);
     const btn   = document.querySelector(`.nav-btn[data-dropdown="${key}"]`);
 
-    if (panel) {
-      panel.classList.add('open');
-      panel.setAttribute('aria-hidden', 'false');
+    if (panel) { panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); }
+    if (btn)   { btn.classList.add('active'); btn.setAttribute('aria-expanded', 'true'); }
 
-      // Position dropdown horizontally under the button
-      positionDropdown(btn, panel);
-    }
-    if (btn) {
-      btn.classList.add('active');
-      btn.setAttribute('aria-expanded', 'true');
-    }
-
+    navPill.classList.add('has-open-dropdown');
     backdrop.classList.add('active');
   }
 
@@ -89,52 +81,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (btn)   { btn.classList.remove('active'); btn.setAttribute('aria-expanded', 'false'); }
       }
       activeDropdown = null;
+      navPill.classList.remove('has-open-dropdown');
       backdrop.classList.remove('active');
     }, delay);
   }
 
-  function positionDropdown(btn, panel) {
-    const headerInner = document.querySelector('.header-inner');
-    if (!headerInner || !btn || !panel) return;
-    const btnRect  = btn.getBoundingClientRect();
-    const hiRect   = headerInner.getBoundingClientRect();
-    const panelW   = panel.offsetWidth || 610;
-    // Center under the clicked/hovered button
-    let left = btnRect.left + btnRect.width / 2 - panelW / 2 - hiRect.left;
-    // Constrain to viewport
-    const maxLeft = hiRect.width - panelW - 8;
-    left = Math.max(8, Math.min(left, maxLeft));
-    panel.style.left = left + 'px';
-    // Do NOT touch panel.style.transform — CSS handles the open/close animation
-  }
-
-  // Recalculate on open
-  function openDropdownWithPos(key) {
-    openDropdown(key);
-    requestAnimationFrame(() => {
-      const btn   = document.querySelector(`.nav-btn[data-dropdown="${key}"]`);
-      const panel = document.getElementById('dropdown-' + key);
-      positionDropdown(btn, panel);
-    });
-  }
-
   navBtns.forEach(btn => {
     const key = btn.dataset.dropdown;
-
-    btn.addEventListener('mouseenter', () => openDropdownWithPos(key));
+    btn.addEventListener('mouseenter', () => openDropdown(key));
     btn.addEventListener('mouseleave', () => closeDropdown());
-
-    // Click toggles (keyboard/touch)
     btn.addEventListener('click', () => {
-      if (activeDropdown === key) {
-        closeDropdown(true);
-      } else {
-        openDropdownWithPos(key);
-      }
+      if (activeDropdown === key) closeDropdown(true);
+      else openDropdown(key);
     });
   });
 
-  // Keep open while hovering dropdown panel
+  // Keep open while hovering dropdown panel itself
   document.querySelectorAll('.nav-dropdown').forEach(panel => {
     panel.addEventListener('mouseenter', () => clearTimeout(closeTimer));
     panel.addEventListener('mouseleave', () => closeDropdown());
@@ -142,10 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Click backdrop or outside → close
   backdrop.addEventListener('click', () => closeDropdown(true));
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDropdown(true);
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDropdown(true); });
 
   // ── DARK BUTTON MOUSE GLOW ───────────────────────────────
   document.querySelectorAll('.btn-dark').forEach(btn => {
@@ -374,28 +333,37 @@ document.addEventListener('DOMContentLoaded', () => {
     b.addEventListener('click', () => window.open('https://www.sarvam.ai/contact-us', '_blank'));
   });
 
-  // ── FOOTER BLOOM — circular glow grows upward on scroll ─────
+  // ── FOOTER BLOOM — scroll-triggered radial glow ─────────
+  // Because footer is position:fixed (revealed as user scrolls down),
+  // we watch scroll position instead of IntersectionObserver.
   const footerEl = document.getElementById('footer');
-  if (footerEl) {
-    const footerObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          footerEl.classList.add('footer-visible');
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
-    footerObserver.observe(footerEl);
+  let footerTriggered = false;
+  function checkFooterBloom() {
+    if (footerTriggered || !footerEl) return;
+    const scrollBottom = window.scrollY + window.innerHeight;
+    const docHeight = document.documentElement.scrollHeight;
+    // Trigger when within 220px of the page bottom
+    if (docHeight - scrollBottom < 220) {
+      footerEl.classList.add('footer-visible');
+      footerTriggered = true;
+    }
   }
 
   // ── COMBINED SCROLL ──────────────────────────────────────
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (!ticking) {
-      requestAnimationFrame(() => { updateHeader(); ticking = false; });
+      requestAnimationFrame(() => {
+        updateHeader();
+        checkFooterBloom();
+        ticking = false;
+      });
       ticking = true;
     }
   }, { passive: true });
 
-  updateHeader(); // init
+  updateHeader();
+  checkFooterBloom(); // in case page loads already scrolled to bottom
+
   console.log('%c✦ Sarvam AI loaded', 'color:#6366f1;font-weight:600');
 });
