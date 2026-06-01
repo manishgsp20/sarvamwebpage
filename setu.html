@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarvam Setu | Real-time Speech Translation for Indian Languages</title>
+  <meta name="description" content="Real-time, zero-latency speech-to-speech translation across 22 Indian languages. Break the language barrier instantly.">
+  <link rel="canonical" href="https://www.sarvam.ai/products/setu">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sarvam Setu | Real-time Speech Translation">
+  <meta property="og:description" content="Speak your language. They hear theirs. Real-time speech translation across 22 Indian languages.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ── SETU PAGE — LOCAL OVERRIDES ── */
+
+    /* No gradient behind nav on product pages */
+    .header-fade-top { display: none !important; }
+
+    /* ── HERO ── */
+    .p-hero {
+      padding-top: 140px;
+      padding-bottom: 80px;
+      text-align: center;
+      background: #ffffff;
+    }
+    @media (min-width: 768px) { .p-hero { padding-top: 172px; } }
+
+    .p-hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    @media (max-width: 768px) { .p-hero-container { padding: 0 20px; } }
+
+    /* Product label — small, plain, no decorations */
+    .p-product-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6b6f8a;
+      letter-spacing: 0.3px;
+      margin-bottom: 28px;
+    }
+
+    /* H1 — single line, no wrap on desktop */
+    .p-hero-h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: #0a0b14;
+      white-space: nowrap;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) { .p-hero-h1 { white-space: normal; font-size: 28px; } }
+
+    /* Subtitle — max 2 lines */
+    .p-hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #6b6f8a;
+      max-width: 640px;
+      margin: 0 auto 32px;
+    }
+
+    /* CTA row */
+    .p-hero-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .btn-try {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+      background: #0a0b14;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .btn-try:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-sales {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+      background: transparent;
+      color: #0a0b14;
+      border: 1px solid rgba(10,11,20,0.18);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .btn-sales:hover { border-color: rgba(10,11,20,0.35); background: rgba(10,11,20,0.03); transform: translateY(-1px); }
+
+    /* ── DEMO CARD ── */
+    .p-demo-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.09);
+      background: #f9f9fb;
+      overflow: hidden;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+
+    /* Card chrome bar */
+    .demo-chrome {
+      background: #f0f1f5;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-chrome-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+
+    /* Demo UI body */
+    .demo-body {
+      padding: 28px 28px 32px;
+    }
+
+    /* Language selector row */
+    .demo-lang-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .demo-lang-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.1);
+      font-size: 13px;
+      font-weight: 500;
+      color: #0a0b14;
+      font-family: inherit;
+    }
+    .demo-lang-flag { font-size: 16px; }
+    .demo-swap-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: white; border: 1px solid rgba(0,0,0,0.1);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #6b6f8a; flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .demo-swap-btn:hover { background: #f0f1f5; }
+
+    /* Speaker panels */
+    .demo-panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .demo-panels { grid-template-columns: 1fr; } }
+
+    .demo-panel {
+      background: white;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.07);
+      padding: 18px 20px;
+    }
+    .demo-panel-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #9ea2b8;
+      margin-bottom: 10px;
+    }
+    .demo-panel-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #0a0b14;
+      min-height: 48px;
+    }
+    .demo-panel-text.translated { color: #3a3d52; }
+
+    /* Waveform */
+    .demo-wave-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .demo-mic-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #0a0b14; border: none; cursor: pointer; flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .demo-mic-btn.active { background: #e8600a; }
+    .demo-mic-btn:hover { opacity: 0.82; }
+    .demo-waveform {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 24px;
+    }
+    .demo-waveform span {
+      display: block;
+      width: 2.5px;
+      border-radius: 2px;
+      background: #d1d5e8;
+    }
+    .demo-panel.active .demo-waveform span {
+      background: #0a0b14;
+      animation: wv 1.2s ease-in-out infinite;
+    }
+    .demo-panel.translating .demo-waveform span {
+      background: #e8600a;
+      animation: wv 1.2s ease-in-out infinite;
+    }
+    .demo-waveform span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+    .demo-waveform span:nth-child(2) { height: 14px; animation-delay: 0.1s; }
+    .demo-waveform span:nth-child(3) { height: 22px; animation-delay: 0.2s; }
+    .demo-waveform span:nth-child(4) { height: 16px; animation-delay: 0.3s; }
+    .demo-waveform span:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+    .demo-waveform span:nth-child(6) { height: 20px; animation-delay: 0.5s; }
+    .demo-waveform span:nth-child(7) { height: 14px; animation-delay: 0.6s; }
+    .demo-waveform span:nth-child(8) { height: 8px;  animation-delay: 0.7s; }
+    @keyframes wv {
+      0%, 100% { transform: scaleY(0.4); opacity: 0.5; }
+      50%       { transform: scaleY(1);   opacity: 1; }
+    }
+
+    /* Latency badge */
+    .demo-latency-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #9ea2b8;
+      font-weight: 400;
+    }
+    .demo-live-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #22c55e;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── TRUST LOGOS ── */
+    .p-logos {
+      border-top: 1px solid rgba(0,0,0,0.07);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      padding: 22px 0;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .p-logo-track {
+      display: flex; gap: 52px; align-items: center;
+      width: max-content;
+      animation: slide-logos 32s linear infinite;
+    }
+    .p-logo-track:hover { animation-play-state: paused; }
+    .p-logo-item {
+      display: flex; align-items: center;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+    .p-logo-item:hover { opacity: 0.85; }
+    .p-logo-item svg, .p-logo-item img { height: 22px; width: auto; display: block; }
+    @keyframes slide-logos {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION COMMON ── */
+    .p-section {
+      padding: 88px 0;
+    }
+    .p-section.bg-grey { background: #f7f7fb; }
+    .p-section.bg-white { background: #ffffff; }
+
+    .p-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    @media (max-width: 768px) { .p-container { padding: 0 20px; } }
+
+    .p-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #9ea2b8;
+      margin-bottom: 10px;
+    }
+    .p-section-title {
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      color: #0a0b14;
+      margin-bottom: 14px;
+    }
+    .p-section-sub {
+      font-size: 15px;
+      font-weight: 400;
+      color: #6b6f8a;
+      line-height: 1.65;
+      max-width: 520px;
+    }
+    .p-section-header {
+      margin-bottom: 48px;
+    }
+    .p-section-header.center {
+      text-align: center;
+    }
+    .p-section-header.center .p-section-sub { margin: 0 auto; }
+
+    /* ── BENTO / ASYMMETRIC FEATURE GRID ── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 900px) { .bento-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .bento-grid { grid-template-columns: 1fr; } }
+
+    .bento-card {
+      background: white;
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 28px 28px 30px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    }
+    .bento-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+      border-color: rgba(99,102,241,0.25);
+      transform: translateY(-2px);
+    }
+    .bento-card.span-8 { grid-column: span 8; }
+    .bento-card.span-4 { grid-column: span 4; }
+    .bento-card.span-6 { grid-column: span 6; }
+    @media (max-width: 900px) {
+      .bento-card.span-8,
+      .bento-card.span-4,
+      .bento-card.span-6 { grid-column: span 1; }
+    }
+
+    .bento-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; margin-bottom: 16px;
+    }
+    .bi-indigo { background: #eef2ff; }
+    .bi-orange  { background: #fff7ed; }
+    .bi-green   { background: #f0fdf4; }
+    .bi-purple  { background: #fdf4ff; }
+
+    .bento-title {
+      font-size: 16px; font-weight: 600; color: #0a0b14;
+      margin-bottom: 8px; line-height: 1.3;
+    }
+    .bento-desc {
+      font-size: 14px; font-weight: 400; color: #6b6f8a;
+      line-height: 1.65;
+    }
+
+    /* Highlight card (large, accent) */
+    .bento-card.accent {
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+      border-color: rgba(99,102,241,0.15);
+    }
+    .bento-card.accent:hover { border-color: rgba(99,102,241,0.32); }
+    .bento-card.accent .bento-title { color: #0a0b14; }
+    .bento-card.accent .bento-desc  { color: #6b6f8a; }
+
+    /* Stat badge inside bento */
+    .bento-stat {
+      margin-top: 20px;
+    }
+    .bento-stat-num {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 300;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: #0a0b14;
+      margin-bottom: 4px;
+    }
+    .bento-stat-label {
+      font-size: 12px;
+      color: #9ea2b8;
+      font-weight: 400;
+    }
+
+    /* ── HOW IT WORKS (split layout) ── */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .split-grid { grid-template-columns: 1fr; gap: 40px; }
+      .split-grid.reverse .split-copy { order: -1; }
+    }
+
+    .split-copy .p-eyebrow { margin-bottom: 10px; }
+    .split-copy .p-section-title { margin-bottom: 14px; }
+    .split-copy .p-section-sub { margin-bottom: 24px; max-width: 100%; }
+
+    .split-checklist {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .split-check {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; color: #3a3d52; line-height: 1.55;
+    }
+    .split-check-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #f0fdf4; border: 1px solid rgba(22,163,74,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .split-check-dot svg { width: 9px; height: 9px; }
+
+    /* Visual panel */
+    .split-visual {
+      border-radius: 18px;
+      border: 1px solid rgba(0,0,0,0.08);
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+
+    /* Pipeline component */
+    .pipeline {
+      padding: 24px;
+      background: #f7f7fb;
+      display: flex; flex-direction: column;
+    }
+    .pipe-step {
+      display: flex; align-items: center; gap: 14px;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .pipe-step:not(:first-child) { border-top-left-radius: 0; border-top-right-radius: 0; border-top: none; }
+    .pipe-step:not(:last-child)  { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .pipe-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .pn-1 { background: #6366f1; }
+    .pn-2 { background: #e8600a; }
+    .pn-3 { background: #22c55e; }
+    .pipe-label { font-size: 13px; font-weight: 600; color: #0a0b14; margin-bottom: 2px; }
+    .pipe-sub   { font-size: 11px; color: #9ea2b8; }
+    .pipe-arrow { text-align: center; padding: 6px 0; color: #d1d5e8; font-size: 14px; }
+
+    /* Sectors grid */
+    .sectors-mini {
+      padding: 20px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .sector-tile {
+      background: #f7f7fb;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.07);
+      padding: 16px 14px;
+      display: flex; align-items: flex-start; gap: 10px;
+      transition: background 0.15s;
+    }
+    .sector-tile:hover { background: #f0f1f8; }
+    .sector-emoji { font-size: 20px; flex-shrink: 0; }
+    .sector-name  { font-size: 12px; font-weight: 600; color: #0a0b14; margin-bottom: 2px; }
+    .sector-sub   { font-size: 11px; color: #6b6f8a; line-height: 1.4; }
+
+    /* Channels list */
+    .channels-wrap {
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .channel-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f7f7fb; border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.06); padding: 12px 16px;
+    }
+    .channel-left { display: flex; align-items: center; gap: 10px; }
+    .channel-dot  { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .channel-name { font-size: 13px; font-weight: 500; color: #0a0b14; }
+    .channel-tag  {
+      font-size: 10.5px; font-weight: 500;
+      padding: 2px 9px; border-radius: 100px;
+      background: #f0fdf4; color: #16a34a;
+      border: 1px solid rgba(22,163,74,0.15);
+    }
+    .channel-tag.beta {
+      background: #eef2ff; color: #6366f1;
+      border-color: rgba(99,102,241,0.15);
+    }
+
+    /* API code snippet */
+    .api-block {
+      padding: 22px 24px;
+      background: #f0f1f6;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.75;
+      color: #3a3d52;
+      overflow-x: auto;
+    }
+    .api-block .c-key  { color: #6366f1; }
+    .api-block .c-str  { color: #16a34a; }
+    .api-block .c-num  { color: #e8600a; }
+    .api-block .c-dim  { color: #9ea2b8; }
+
+    /* ── PRE-FOOTER CARD ── */
+    .pre-footer {
+      padding: 56px 0 24px;
+      background: #ffffff;
+      position: relative;
+      z-index: 10;
+    }
+    .pf-card {
+      max-width: 1120px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 40px 72px;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 110%, rgba(230,100,40,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 80% at 50% 105%, rgba(99,102,241,0.20) 0%, transparent 65%),
+        radial-gradient(ellipse 140% 100% at 50% 115%, rgba(148,163,250,0.15) 0%, transparent 70%),
+        linear-gradient(160deg, #e8eaff 0%, #eef0ff 40%, #f0f0ff 70%, #ede8ff 100%);
+      border: 1px solid rgba(99,102,241,0.12);
+    }
+    .pf-globe {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pf-globe svg {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -40%);
+      opacity: 0.1;
+    }
+    .pf-star {
+      position: relative; z-index: 2;
+      margin-bottom: 20px;
+    }
+    .pf-heading {
+      position: relative; z-index: 2;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      color: #0a0b14;
+      margin-bottom: 10px;
+    }
+    .pf-sub {
+      position: relative; z-index: 2;
+      font-size: 15px; font-weight: 400;
+      color: #6b6f8a; max-width: 400px;
+      line-height: 1.65; margin-bottom: 24px;
+    }
+    .pf-btn {
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 26px; border-radius: 100px;
+      font-size: 14px; font-weight: 500; color: #0a0b14;
+      border: 1.5px solid rgba(10,11,20,0.20);
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      font-family: inherit;
+    }
+    .pf-btn:hover { background: rgba(255,255,255,0.9); border-color: rgba(10,11,20,0.32); transform: translateY(-1px); }
+
+    /* ── FOOTER SIZE OVERRIDES (product page) ── */
+    .logo-text-footer {
+      font-size: 28px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.5px !important;
+    }
+    .footer-container {
+      padding: 44px 40px 24px !important;
+    }
+    .footer-top {
+      padding-bottom: 36px !important;
+      gap: 56px !important;
+    }
+    @media (min-width: 768px) {
+      .footer-top { grid-template-columns: 190px 1fr !important; }
+    }
+    .footer-brand { gap: 10px !important; }
+    .footer-tagline { font-size: 13px !important; }
+    .footer-badges { gap: 8px !important; margin-top: 10px !important; }
+    .footer-badge { width: 48px !important; height: 48px !important; border-radius: 8px !important; }
+    .footer-col { gap: 8px !important; }
+    .footer-col-title { margin-bottom: 6px !important; font-size: 10.5px !important; letter-spacing: 1.2px !important; }
+    .footer-links { gap: 8px !important; }
+    .footer-links a { font-size: 13px !important; }
+    .footer-links-grid { gap: 18px !important; }
+    .footer-bottom { padding-top: 18px !important; }
+    .footer-copy, .footer-address { font-size: 11.5px !important; color: var(--ink-3) !important; }
+
+    /* ── FAQ ACCORDION (Sarvam product page style) ── */
+    .faq-section { border-top: 1px solid var(--border, #e8e8ec); }
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .faq-item:first-child { border-top: 1px solid rgba(0,0,0,0.07); }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0a0b14;
+      line-height: 1.5;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: #4b4eff; }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.18);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      transition: border-color 0.2s, background 0.2s, transform 0.3s;
+    }
+    .faq-icon::before,
+    .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: #0a0b14;
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.2s;
+    }
+    .faq-icon::before { width: 8px; height: 1.5px; }
+    .faq-icon::after  { width: 1.5px; height: 8px; }
+    .faq-q[aria-expanded="true"] .faq-icon {
+      border-color: rgba(99,102,241,0.4);
+      background: #eef0ff;
+      transform: rotate(45deg);
+    }
+    .faq-q[aria-expanded="true"] .faq-icon::before,
+    .faq-q[aria-expanded="true"] .faq-icon::after {
+      background: #6366f1;
+    }
+    .faq-a {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.38s cubic-bezier(0.16,1,0.3,1);
+    }
+    .faq-a p {
+      padding: 0 0 20px;
+      font-size: 14px;
+      font-weight: 425;
+      color: var(--ink-2, #6b6f8a);
+      line-height: 1.75;
+      margin: 0;
+      max-width: 640px;
+    }
+
+    /* ── FOOTER CURTAIN REVEAL ── */
+    /* Footer is fixed at bottom; main content slides over it */
+    body {
+      background: #0a0b14; /* footer bg shows through */
+    }
+    main {
+      position: relative;
+      z-index: 10;
+      background: #ffffff;
+    }
+    .site-footer {
+      position: fixed !important;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1 !important;
+    }
+    /* push main content down by footer height so it doesn't overlap on load */
+    body::after {
+      content: '';
+      display: block;
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.55s cubic-bezier(0.16,1,0.3,1);
+    }
+    [data-reveal].is-revealed { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV BACKDROP -->
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <!-- HEADER — exact nav from index.html, no gradient -->
+  <header class="site-header" id="site-header">
+    <div class="header-fade-top"></div>
+    <div class="header-inner">
+      <div class="nav-pill" id="nav-pill">
+
+        <!-- Desktop nav -->
+        <nav class="nav-desktop">
+          <a href="index.html" class="nav-logo" aria-label="Sarvam home">
+            <span class="logo-text">sarvam</span>
+          </a>
+          <div class="nav-links" id="nav-links">
+            <button class="nav-btn" data-dropdown="platform"   id="nav-platform">Platform</button>
+            <button class="nav-btn" data-dropdown="developers" id="nav-developers">Developers</button>
+            <button class="nav-btn" data-dropdown="resources"  id="nav-resources">Resources</button>
+            <button class="nav-btn" data-dropdown="company"    id="nav-company">Company</button>
+          </div>
+          <div class="nav-cta">
+            <button class="btn-dark btn-sm-nav" id="nav-login">Log in</button>
+            <button class="btn-light btn-sm-nav" id="nav-contact">Contact Us</button>
+          </div>
+        </nav>
+
+        <!-- Mobile nav -->
+        <nav class="nav-mobile">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-text">sarvam</span>
+          </a>
+          <div class="nav-mobile-right">
+            <button class="btn-light btn-sm">Sign up</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- DROPDOWN: Platform -->
+      <div class="nav-dropdown" id="dropdown-platform" aria-hidden="true">
+        <div class="dropdown-inner">
+          <div class="dropdown-left">
+            <p class="dropdown-category">PRODUCTS</p>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Samvaad</span>
+                <span class="dropdown-item-desc">Conversational AI</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 21V9" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Studio</span>
+                <span class="dropdown-item-desc">Content Transformation</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Akshar</span>
+                <span class="dropdown-item-desc">Document Digitisation</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Arya</span>
+                <span class="dropdown-item-desc">AI for Work</span>
+              </div>
+            </a>
+          </div>
+          <div class="dropdown-right">
+            <a href="https://dashboard.sarvam.ai/" target="_blank" class="dropdown-featured">
+              <div class="dropdown-featured-img"><span class="featured-img-text">Dashboard</span></div>
+              <div class="dropdown-featured-body">
+                <h4 class="dropdown-featured-title">Sarvam Dashboard</h4>
+                <p class="dropdown-featured-desc">Build with India's most accurate AI APIs. Access Text to Speech, Speech to Text, Translation, and Vision from a single dashboard.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DROPDOWN: Developers -->
+      <div class="nav-dropdown" id="dropdown-developers" aria-hidden="true">
+        <div class="dropdown-inner dropdown-inner-dev">
+          <div class="dropdown-left">
+            <p class="dropdown-category">APIS</p>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Text to Speech</span>
+                <span class="dropdown-item-desc">22 Indian languages</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Speech to Text</span>
+                <span class="dropdown-item-desc">Real-time transcription</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Translation</span>
+                <span class="dropdown-item-desc">Neural machine translation</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Models</span>
+                <span class="dropdown-item-desc">Sarvam-2B &amp; more</span>
+              </div>
+            </a>
+          </div>
+          <div class="dropdown-right dropdown-right-dev">
+            <a href="#" class="dropdown-featured dropdown-featured-blue">
+              <div class="dropdown-featured-img dropdown-featured-img-blue"><span class="featured-img-text">API Docs</span></div>
+              <div class="dropdown-featured-body">
+                <h4 class="dropdown-featured-title">Documentation</h4>
+                <p class="dropdown-featured-desc">Explore guides, API references, and sample code to start building with Sarvam in minutes.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DROPDOWN: Resources -->
+      <div class="nav-dropdown" id="dropdown-resources" aria-hidden="true">
+        <div class="dropdown-inner dropdown-inner-resources">
+          <div class="dropdown-left">
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Blog</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <span class="dropdown-item-name">Customer Stories</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Partnerships</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Events</span>
+            </a>
+          </div>
+          <div class="dropdown-res-card">
+            <a href="#" class="res-featured">
+              <div class="res-featured-img res-featured-img-green"><span class="res-featured-img-text">Sovereign<br>Models</span></div>
+              <div class="res-featured-footer">
+                <span class="res-featured-title">Sovereign Models</span>
+                <span class="res-featured-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+          <div class="dropdown-res-card">
+            <a href="#" class="res-featured">
+              <div class="res-featured-img res-featured-img-blue">
+                <div class="tata-logo"><div class="tata-logo-bar"></div><span class="tata-logo-text">TATA CAPITAL</span></div>
+              </div>
+              <div class="res-featured-footer">
+                <span class="res-featured-title">Tata Capital x Sarvam</span>
+                <span class="res-featured-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- DROPDOWN: Company -->
+      <div class="nav-dropdown" id="dropdown-company" aria-hidden="true">
+        <div class="dropdown-inner dropdown-inner-narrow">
+          <div class="dropdown-left">
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">About Us</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Careers</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div><!-- /header-inner -->
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-inner">
+        <div class="mobile-menu-links">
+          <button class="mobile-nav-item">Platform</button>
+          <button class="mobile-nav-item">Developers</button>
+          <button class="mobile-nav-item">Resources</button>
+          <button class="mobile-nav-item">Company</button>
+        </div>
+        <div class="mobile-menu-cta">
+          <button class="btn-dark btn-full">Sign up</button>
+          <button class="btn-light btn-full">Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════ MAIN ═══════════════════════ -->
+  <main>
+
+    <!-- ── 1. HERO ── -->
+    <section class="p-hero">
+      <div class="p-hero-container">
+
+        <!-- Product label: just the name, no decorations -->
+        <p class="p-product-label" data-reveal>Sarvam Setu</p>
+
+        <!-- H1: single line, short, punchy -->
+        <h1 class="p-hero-h1" data-reveal>Speak your language. They hear theirs.</h1>
+
+        <!-- Subtitle: max 2 lines -->
+        <p class="p-hero-sub" data-reveal>
+          Real-time speech-to-speech translation across 22 Indian languages.
+          Zero setup. Sub-800ms latency. Voices that sound human.
+        </p>
+
+        <!-- CTAs -->
+        <div class="p-hero-btns" data-reveal>
+          <button class="btn-try" id="setu-try">Try Setu</button>
+          <button class="btn-sales" id="setu-sales">Talk to Sales</button>
+        </div>
+
+        <!-- Demo card: realistic Setu UI -->
+        <div class="p-demo-wrap" data-reveal>
+          <!-- Chrome bar -->
+          <div class="demo-chrome">
+            <div class="demo-chrome-dot" style="background:#ff5f57"></div>
+            <div class="demo-chrome-dot" style="background:#febc2e"></div>
+            <div class="demo-chrome-dot" style="background:#28c840"></div>
+          </div>
+
+          <!-- Demo UI body -->
+          <div class="demo-body">
+            <!-- Language selectors -->
+            <div class="demo-lang-row">
+              <div class="demo-lang-select">
+                <span class="demo-lang-flag">🇮🇳</span>
+                Hindi (हिन्दी)
+              </div>
+              <button class="demo-swap-btn" aria-label="Swap languages">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="demo-lang-select">
+                <span class="demo-lang-flag">🇮🇳</span>
+                Kannada (ಕನ್ನಡ)
+              </div>
+            </div>
+
+            <!-- Speaker panels -->
+            <div class="demo-panels">
+              <!-- Speaker A (active / speaking) -->
+              <div class="demo-panel active">
+                <div class="demo-panel-label">Speaker A · Hindi</div>
+                <div class="demo-panel-text">
+                  नमस्ते, क्या आप मुझे इस योजना के बारे में बता सकते हैं?
+                </div>
+                <div class="demo-wave-row">
+                  <button class="demo-mic-btn active" aria-label="Speaking">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="white"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <div class="demo-waveform">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Speaker B (receiving translation) -->
+              <div class="demo-panel translating">
+                <div class="demo-panel-label">Speaker B · Kannada</div>
+                <div class="demo-panel-text translated">
+                  ನಮಸ್ಕಾರ, ನಾನು ಈ ಯೋಜನೆಯ ಬಗ್ಗೆ ನಿಮಗೆ ತಿಳಿಸಬಲ್ಲೆ.
+                </div>
+                <div class="demo-wave-row">
+                  <button class="demo-mic-btn" aria-label="Microphone">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="white"/>
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                  <div class="demo-waveform">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Latency indicator -->
+            <div class="demo-latency-badge">
+              <span class="demo-live-dot"></span>
+              Translating live · 640ms end-to-end
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── 2. TRUST LOGOS (real brand logos via Clearbit CDN) ── -->
+    <div class="p-logos">
+      <div class="p-logo-track" id="logo-track">
+        <!-- Set 1 -->
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/hdfcbank.com"    alt="HDFC Bank"        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#004C8F">HDFC Bank</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/tatacapital.com" alt="Tata Capital"      onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#1A1A2E">TATA</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/npci.org.in"     alt="NPCI"             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#006B3C">NPCI</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/apollohospitals.com" alt="Apollo Hospitals" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#003087">Apollo</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/sbi.co.in"        alt="State Bank of India" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#22409A">SBI</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/jio.com"          alt="Jio"              onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#1A3C96">Jio</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/phonepe.com"      alt="PhonePe"          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#5F259F">PhonePe</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/swiggy.com"       alt="Swiggy"           onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#FF5200">swiggy</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/bigbasket.com"    alt="bigbasket"        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#84B820">bigbasket</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/olacabs.com"      alt="Ola"              onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#1C1C1C">Ola</span></span>
+        <!-- Set 2 — exact duplicate for seamless loop -->
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/hdfcbank.com"    alt="HDFC Bank"        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#004C8F">HDFC Bank</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/tatacapital.com" alt="Tata Capital"      onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#1A1A2E">TATA</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/npci.org.in"     alt="NPCI"             onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#006B3C">NPCI</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/apollohospitals.com" alt="Apollo Hospitals" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#003087">Apollo</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/sbi.co.in"        alt="State Bank of India" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#22409A">SBI</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/jio.com"          alt="Jio"              onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#1A3C96">Jio</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/phonepe.com"      alt="PhonePe"          onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#5F259F">PhonePe</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/swiggy.com"       alt="Swiggy"           onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#FF5200">swiggy</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/bigbasket.com"    alt="bigbasket"        onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#84B820">bigbasket</span></span>
+        <span class="p-logo-item"><img src="https://logo.clearbit.com/olacabs.com"      alt="Ola"              onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none;font-size:13px;font-weight:700;color:#1C1C1C">Ola</span></span>
+      </div>
+    </div>
+
+    <!-- ── 3. FEATURES — ASYMMETRIC BENTO GRID ── -->
+    <section class="p-section bg-white">
+      <div class="p-container">
+        <div class="p-section-header" data-reveal>
+          <p class="p-eyebrow">What Setu does</p>
+          <h2 class="p-section-title">Every Indian conversation,<br>language-agnostic.</h2>
+        </div>
+
+        <div class="bento-grid" data-reveal>
+
+          <!-- Large card: Real-time translation (8 cols) -->
+          <div class="bento-card accent span-8">
+            <div class="bento-icon bi-indigo">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="#6366f1"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="bento-title">Real-time Speech Translation</div>
+            <div class="bento-desc">Setu transcribes, translates, and synthesises speech end-to-end in a single streamed pipeline. No waiting, no pauses.</div>
+            <div class="bento-stat">
+              <div class="bento-stat-num">&lt;800<span style="font-size:0.45em;color:#9ea2b8;letter-spacing:0">ms</span></div>
+              <div class="bento-stat-label">End-to-end latency</div>
+            </div>
+          </div>
+
+          <!-- Small card: 22 languages (4 cols) -->
+          <div class="bento-card span-4">
+            <div class="bento-icon bi-orange">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#f97316" stroke-width="2"/>
+                <line x1="2" y1="12" x2="22" y2="12" stroke="#f97316" stroke-width="2"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="#f97316" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="bento-title">22 Indian Languages</div>
+            <div class="bento-desc">Hindi, Tamil, Telugu, Kannada, Bengali, Marathi and all 22 scheduled languages, each with regional dialect support.</div>
+          </div>
+
+          <!-- Small card: Voice preservation (6 cols) -->
+          <div class="bento-card span-6">
+            <div class="bento-icon bi-green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke="#22c55e" stroke-width="2"/>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+                <line x1="9" y1="9" x2="9.01" y2="9" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+                <line x1="15" y1="9" x2="15.01" y2="9" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="bento-title">Voice Preservation</div>
+            <div class="bento-desc">The translated voice carries the speaker's natural tone. It doesn't sound robotic. It sounds like them, just in a different language.</div>
+          </div>
+
+          <!-- Small card: Latency (6 cols) -->
+          <div class="bento-card span-6">
+            <div class="bento-icon bi-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="bento-title">Streamed, Not Batched</div>
+            <div class="bento-desc">Audio output begins as the first words are translated. Listeners hear a continuous voice without the stop-start delay of batch processing.</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. HOW IT WORKS — split layout ── -->
+    <section class="p-section bg-white" id="how-it-works">
+      <div class="p-container">
+        <div class="split-grid">
+          <div class="split-copy" data-reveal>
+            <p class="p-eyebrow">How it works</p>
+            <h2 class="p-section-title">Three models.<br>One pipeline.</h2>
+            <p class="p-section-sub">Sarvam's best ASR, MT, and TTS models, each fine-tuned on Indian language data, chain together into a single low-latency stream.</p>
+            <div class="split-checklist" style="margin-top:24px">
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                Streaming ASR captures speech as it happens, with no silence padding required.
+              </div>
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                Neural MT preserves meaning, idioms, and context even across different scripts.
+              </div>
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                Expressive TTS renders a warm, natural Indian voice that doesn't sound machine-generated.
+              </div>
+            </div>
+          </div>
+
+          <div class="split-visual" data-reveal>
+            <div class="pipeline">
+              <div class="pipe-step">
+                <div class="pipe-num pn-1">1</div>
+                <div>
+                  <div class="pipe-label">Sarvam ASR</div>
+                  <div class="pipe-sub">Streaming speech recognition · source language</div>
+                </div>
+              </div>
+              <div class="pipe-arrow">↓</div>
+              <div class="pipe-step">
+                <div class="pipe-num pn-2">2</div>
+                <div>
+                  <div class="pipe-label">Sarvam MT</div>
+                  <div class="pipe-sub">Neural machine translation · 22 × 22 language pairs</div>
+                </div>
+              </div>
+              <div class="pipe-arrow">↓</div>
+              <div class="pipe-step">
+                <div class="pipe-num pn-3">3</div>
+                <div>
+                  <div class="pipe-label">Sarvam TTS</div>
+                  <div class="pipe-sub">Expressive synthesis · target language, natural voice</div>
+                </div>
+              </div>
+            </div>
+            <!-- API snippet -->
+            <div class="api-block">
+<span class="c-dim">POST</span> <span class="c-str">/v1/setu/translate</span><br>
+<span class="c-dim">{</span><br>
+&nbsp;&nbsp;<span class="c-key">"source_lang"</span><span class="c-dim">:</span> <span class="c-str">"hi-IN"</span><span class="c-dim">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"target_lang"</span><span class="c-dim">:</span> <span class="c-str">"kn-IN"</span><span class="c-dim">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"mode"</span><span class="c-dim">:</span> <span class="c-str">"streaming"</span><br>
+<span class="c-dim">}</span><br>
+<br>
+<span class="c-dim">←</span> <span class="c-key">"latency_ms"</span><span class="c-dim">:</span> <span class="c-num">640</span><span class="c-dim">,</span><br>
+&nbsp;&nbsp;<span class="c-key">"stream_url"</span><span class="c-dim">:</span> <span class="c-str">"wss://api.sarvam.ai/..."</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. WHERE IT MATTERS — sectors ── -->
+    <section class="p-section bg-white">
+      <div class="p-container">
+        <div class="split-grid reverse">
+          <div class="split-visual" data-reveal>
+            <div class="sectors-mini">
+              <div class="sector-tile">
+                <div class="sector-emoji">🏥</div>
+                <div>
+                  <div class="sector-name">Healthcare</div>
+                  <div class="sector-sub">Doctor–patient consultations across languages</div>
+                </div>
+              </div>
+              <div class="sector-tile">
+                <div class="sector-emoji">🏦</div>
+                <div>
+                  <div class="sector-name">Banking</div>
+                  <div class="sector-sub">Multilingual KYC, loan advisory, collections</div>
+                </div>
+              </div>
+              <div class="sector-tile">
+                <div class="sector-emoji">🏛️</div>
+                <div>
+                  <div class="sector-name">Government</div>
+                  <div class="sector-sub">Citizen services across every state</div>
+                </div>
+              </div>
+              <div class="sector-tile">
+                <div class="sector-emoji">📞</div>
+                <div>
+                  <div class="sector-name">Contact Centres</div>
+                  <div class="sector-sub">Agents handle any caller, any language</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-copy" data-reveal>
+            <p class="p-eyebrow">Where it matters</p>
+            <h2 class="p-section-title">India's critical conversations.<br>Language-agnostic.</h2>
+            <p class="p-section-sub">Deployed across healthcare, banking, government services, and enterprise contact centres. Wherever a language barrier costs time, money, or access.</p>
+            <div class="split-checklist" style="margin-top:24px">
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                No bilingual staff required. Any agent can handle any caller, in any language.
+              </div>
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                Scales to millions of simultaneous conversations without cost increase.
+              </div>
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                Works over telephony, WebSocket, and video conferencing APIs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. WHERE IT RUNS — channels ── -->
+    <section class="p-section bg-white">
+      <div class="p-container">
+        <div class="split-grid">
+          <div class="split-copy" data-reveal>
+            <p class="p-eyebrow">Deployment</p>
+            <h2 class="p-section-title">Any channel.<br>Any stack.</h2>
+            <p class="p-section-sub">Setu integrates over WebSocket for real-time streaming, REST for batch workflows, and a native telephony SDK for IVR and VoIP.</p>
+            <div class="split-checklist" style="margin-top:24px">
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                Sovereign deployment. Your data stays within India at all times.
+              </div>
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                SOC 2 Type I certified. DPDP Act compliant by design.
+              </div>
+              <div class="split-check">
+                <div class="split-check-dot">
+                  <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                VPC and on-prem options available for enterprise.
+              </div>
+            </div>
+          </div>
+
+          <div class="split-visual" data-reveal>
+            <div class="channels-wrap">
+              <div class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-dot" style="background:#6366f1"></div>
+                  <div class="channel-name">WebSocket (Streaming)</div>
+                </div>
+                <div class="channel-tag">Live</div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-dot" style="background:#22c55e"></div>
+                  <div class="channel-name">REST API (Batch)</div>
+                </div>
+                <div class="channel-tag">Live</div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-dot" style="background:#f97316"></div>
+                  <div class="channel-name">Telephony SDK (IVR / VoIP)</div>
+                </div>
+                <div class="channel-tag">Live</div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-dot" style="background:#a855f7"></div>
+                  <div class="channel-name">Video Conferencing Plugin</div>
+                </div>
+                <div class="channel-tag beta">Beta</div>
+              </div>
+              <div class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-dot" style="background:#0a0b14"></div>
+                  <div class="channel-name">On-prem / VPC</div>
+                </div>
+                <div class="channel-tag">Enterprise</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. FAQ ── -->
+    <section class="p-section bg-white faq-section" id="faq">
+      <div class="p-container">
+        <div class="p-section-header" style="margin-bottom:48px" data-reveal>
+          <p class="p-eyebrow">FAQ</p>
+          <h2 class="p-section-title">Common questions</h2>
+        </div>
+        <div class="faq-list" data-reveal>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>What languages does Setu support?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Setu supports all 22 scheduled Indian languages including Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati, Malayalam, Punjabi, Odia, and more. Each language includes regional dialect support tuned on Indian conversational data.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>What is the end-to-end latency?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Setu delivers sub-800ms end-to-end latency from speech input to translated speech output over a streaming WebSocket connection. In production benchmarks across telephony deployments, median latency is under 640ms.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>How does Setu integrate with existing infrastructure?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Setu connects over WebSocket for real-time streaming, REST for batch workflows, and a native telephony SDK for IVR and VoIP systems. It works with standard SIP trunks, cloud telephony platforms, and video conferencing APIs with no proprietary hardware required.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Is Setu compliant with Indian data protection laws?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Setu is SOC 2 Type I certified and built to be compliant with the Digital Personal Data Protection (DPDP) Act. All data is processed and stored within India. VPC and on-prem deployment options are available for regulated industries requiring air-gapped environments.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>Can Setu be used for telephony and IVR systems?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Setu includes a native telephony SDK that integrates directly with IVR platforms, VoIP systems, and cloud contact centres. It works over standard PSTN and SIP connections and is already deployed at enterprise scale across banking, healthcare, and government contact centres.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>How do I get started?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a">
+              <p>You can access Setu through the Sarvam API dashboard at dashboard.sarvam.ai. API keys are provisioned instantly. For enterprise deployments, custom SLAs, or VPC setup, contact the sales team directly via the Contact Us page.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. PRE-FOOTER CARD ── -->
+    <section class="pre-footer">
+      <div class="p-container">
+        <div class="pf-card" data-reveal>
+          <div class="pf-globe" aria-hidden="true">
+            <svg width="600" height="480" viewBox="0 0 600 480" fill="none">
+              <circle cx="300" cy="420" r="80"  stroke="#6366f1" stroke-width="1"/>
+              <circle cx="300" cy="420" r="160" stroke="#6366f1" stroke-width="1"/>
+              <circle cx="300" cy="420" r="240" stroke="#6366f1" stroke-width="1"/>
+              <circle cx="300" cy="420" r="320" stroke="#6366f1" stroke-width="1"/>
+              <circle cx="300" cy="420" r="400" stroke="#6366f1" stroke-width="1"/>
+              <circle cx="300" cy="420" r="480" stroke="#6366f1" stroke-width="1"/>
+              <line x1="300" y1="0" x2="300" y2="480" stroke="#6366f1" stroke-width="1"/>
+              <line x1="0" y1="420" x2="600" y2="420" stroke="#6366f1" stroke-width="1"/>
+              <line x1="150" y1="0" x2="150" y2="480" stroke="#6366f1" stroke-width="0.6" stroke-dasharray="4 4"/>
+              <line x1="450" y1="0" x2="450" y2="480" stroke="#6366f1" stroke-width="0.6" stroke-dasharray="4 4"/>
+              <line x1="75"  y1="0" x2="75"  y2="480" stroke="#6366f1" stroke-width="0.4" stroke-dasharray="3 6"/>
+              <line x1="225" y1="0" x2="225" y2="480" stroke="#6366f1" stroke-width="0.4" stroke-dasharray="3 6"/>
+              <line x1="375" y1="0" x2="375" y2="480" stroke="#6366f1" stroke-width="0.4" stroke-dasharray="3 6"/>
+              <line x1="525" y1="0" x2="525" y2="480" stroke="#6366f1" stroke-width="0.4" stroke-dasharray="3 6"/>
+            </svg>
+          </div>
+          <div class="pf-star">
+            <svg width="40" height="40" viewBox="0 0 44 44" fill="none">
+              <path d="M22 2L25.2 18.8L42 22L25.2 25.2L22 42L18.8 25.2L2 22L18.8 18.8L22 2Z" fill="#6366f1" opacity="0.85"/>
+            </svg>
+          </div>
+          <h2 class="pf-heading">AI that speaks every Indian voice.</h2>
+          <p class="pf-sub">Start building with Setu today. API access, real conversations, live in days.</p>
+          <button class="pf-btn" id="prefooter-contact">Contact Us</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER — fixed (curtain reveal) ── -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-glow" aria-hidden="true">
+      <div class="footer-glow-inner"></div>
+    </div>
+    <div class="footer-grid-mesh" aria-hidden="true"></div>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span class="logo-text logo-text-footer">sarvam</span>
+          </a>
+          <p class="footer-tagline">AI for India starts here</p>
+          <div class="footer-badges">
+            <div class="footer-badge" title="ISO 27001">
+              <svg width="40" height="40" viewBox="0 0 56 56" fill="none">
+                <rect width="56" height="56" rx="8" fill="#f3f4f6"/>
+                <text x="28" y="20" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#374151" text-anchor="middle">ISO/IEC</text>
+                <text x="28" y="31" font-family="Arial,sans-serif" font-size="9" font-weight="800" fill="#1f2937" text-anchor="middle">27001</text>
+                <text x="28" y="42" font-family="Arial,sans-serif" font-size="6" font-weight="600" fill="#6b7280" text-anchor="middle">CERTIFIED</text>
+              </svg>
+            </div>
+            <div class="footer-badge" title="AICPA SOC 2 Type I">
+              <svg width="40" height="40" viewBox="0 0 56 56" fill="none">
+                <rect width="56" height="56" rx="8" fill="#f3f4f6"/>
+                <text x="28" y="16" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#374151" text-anchor="middle">AICPA</text>
+                <text x="28" y="27" font-family="Arial,sans-serif" font-size="10" font-weight="800" fill="#1f2937" text-anchor="middle">SOC 2</text>
+                <text x="28" y="37" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" fill="#374151" text-anchor="middle">TYPE 1</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Products</h4>
+            <ul class="footer-links">
+              <li><a href="#">Sarvam Samvaad</a></li>
+              <li><a href="#">Sarvam Studio</a></li>
+              <li><a href="#">Sarvam Akshar</a></li>
+              <li><a href="#">Sarvam Arya</a></li>
+              <li><a href="#">Sarvam Indus</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">APIs</h4>
+            <ul class="footer-links">
+              <li><a href="#">Text to Speech</a></li>
+              <li><a href="#">Speech to Text</a></li>
+              <li><a href="#">Doc Digitisation</a></li>
+              <li><a href="#">Translation</a></li>
+              <li><a href="#">Dubbing</a></li>
+              <li><a href="#">Models</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Developers</h4>
+            <ul class="footer-links">
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">API Pricing</a></li>
+              <li><a href="#">Integrations</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Company</h4>
+            <ul class="footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Blogs</a></li>
+              <li><a href="#">Terms of Service</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">EULA</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Socials</h4>
+            <ul class="footer-links">
+              <li><a href="https://www.linkedin.com/company/sarvam-ai" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://x.com/SarvamAI" target="_blank" rel="noopener">X</a></li>
+              <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+              <li><a href="https://github.com/sarvamai" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="#" target="_blank" rel="noopener">Discord</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 Axonwise Private Limited. All rights reserved.</p>
+        <p class="footer-address">732, Chinmaya Mission Hospital Road, Indiranagar Stage 1, Bengaluru, Karnataka 560038</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // ── FAQ accordion ──
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        // Close all others
+        document.querySelectorAll('.faq-q').forEach(b => {
+          b.setAttribute('aria-expanded', 'false');
+          b.nextElementSibling.style.maxHeight = '0';
+        });
+        // Toggle clicked
+        if (!isOpen) {
+          btn.setAttribute('aria-expanded', 'true');
+          btn.nextElementSibling.style.maxHeight = btn.nextElementSibling.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // ── Set margin-bottom on main = footer height for curtain reveal ──
+    function setFooterOffset() {
+      const footer = document.getElementById('footer');
+      const main   = document.querySelector('main');
+      if (footer && main) {
+        main.style.marginBottom = footer.offsetHeight + 'px';
+      }
+    }
+    setFooterOffset();
+    window.addEventListener('resize', setFooterOffset);
+
+    // ── Scroll reveal ──
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-revealed');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>

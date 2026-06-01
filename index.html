@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarvam | India's Full-Stack Sovereign AI Platform</title>
+  <meta name="description" content="Sarvam is India's full-stack sovereign AI platform, with speech-to-text, text-to-speech, translation, and conversational agents across 22 Indian languages. Start free.">
+  <link rel="canonical" href="https://www.sarvam.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sarvam | India's Full-Stack Sovereign AI Platform">
+  <meta property="og:description" content="Sarvam is India's full-stack sovereign AI platform, with speech-to-text, text-to-speech, translation, and conversational agents across 22 Indian languages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Outfit = closest to Matter (geometric humanist sans). Cormorant Garant = closest to Season Mix (editorial serif) -->
+  <!-- Google Fonts as fallback for Matter & Season Mix -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV DROPDOWN BACKDROP -->
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header" id="site-header">
+    <div class="header-fade-top"></div>
+    <div class="header-inner">
+      <div class="nav-pill" id="nav-pill">
+
+        <!-- DESKTOP NAV -->
+        <nav class="nav-desktop">
+          <a href="#" class="nav-logo" aria-label="Sarvam home">
+            <span class="logo-text">sarvam</span>
+          </a>
+
+          <div class="nav-links" id="nav-links">
+            <button class="nav-btn" data-dropdown="platform" id="nav-platform">Platform</button>
+            <button class="nav-btn" data-dropdown="developers" id="nav-developers">Developers</button>
+            <button class="nav-btn" data-dropdown="resources" id="nav-resources">Resources</button>
+            <button class="nav-btn" data-dropdown="company" id="nav-company">Company</button>
+          </div>
+
+          <div class="nav-cta">
+            <button class="btn-dark btn-sm-nav" id="nav-login">Log in</button>
+            <button class="btn-light btn-sm-nav" id="nav-contact">Contact Us</button>
+          </div>
+        </nav>
+
+        <!-- MOBILE NAV -->
+        <nav class="nav-mobile">
+          <a href="#" class="nav-logo">
+            <span class="logo-text">sarvam</span>
+          </a>
+          <div class="nav-mobile-right">
+            <button class="btn-light btn-sm">Sign up</button>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- DROPDOWN PANELS (rendered inside header-inner, below pill) -->
+
+      <!-- Platform Dropdown — 600px, 2-col: products + dashboard card -->
+      <div class="nav-dropdown" id="dropdown-platform" aria-hidden="true">
+        <div class="dropdown-inner">
+          <div class="dropdown-left">
+            <p class="dropdown-category">PRODUCTS</p>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Samvaad</span>
+                <span class="dropdown-item-desc">Conversational AI</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 21V9" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Studio</span>
+                <span class="dropdown-item-desc">Content Transformation</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Akshar</span>
+                <span class="dropdown-item-desc">Document Digitisation</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Sarvam Arya</span>
+                <span class="dropdown-item-desc">AI for Work</span>
+              </div>
+            </a>
+          </div>
+          <div class="dropdown-right">
+            <a href="https://dashboard.sarvam.ai/" target="_blank" class="dropdown-featured">
+              <div class="dropdown-featured-img">
+                <span class="featured-img-text">Dashboard</span>
+              </div>
+              <div class="dropdown-featured-body">
+                <h4 class="dropdown-featured-title">Sarvam Dashboard</h4>
+                <p class="dropdown-featured-desc">Build with India's most accurate AI APIs. Access Text to Speech, Speech to Text, Translation, and Vision from a single dashboard.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Developers Dropdown — 400px, 2-col: APIs + API Docs card -->
+      <div class="nav-dropdown" id="dropdown-developers" aria-hidden="true">
+        <div class="dropdown-inner dropdown-inner-dev">
+          <div class="dropdown-left">
+            <p class="dropdown-category">APIS</p>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Text to Speech</span>
+                <span class="dropdown-item-desc">22 Indian languages</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="8" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Speech to Text</span>
+                <span class="dropdown-item-desc">Real-time transcription</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Translation</span>
+                <span class="dropdown-item-desc">Neural machine translation</span>
+              </div>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fdf4ff;color:#a855f7">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="dropdown-item-text">
+                <span class="dropdown-item-name">Models</span>
+                <span class="dropdown-item-desc">Sarvam-2B &amp; more</span>
+              </div>
+            </a>
+          </div>
+          <div class="dropdown-right dropdown-right-dev">
+            <a href="#" class="dropdown-featured dropdown-featured-blue">
+              <div class="dropdown-featured-img dropdown-featured-img-blue">
+                <span class="featured-img-text">API Docs</span>
+              </div>
+              <div class="dropdown-featured-body">
+                <h4 class="dropdown-featured-title">Documentation</h4>
+                <p class="dropdown-featured-desc">Explore guides, API references, and sample code to start building with Sarvam in minutes.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resources Dropdown — 800px, 3-col: items + 2 featured cards -->
+      <div class="nav-dropdown" id="dropdown-resources" aria-hidden="true">
+        <div class="dropdown-inner dropdown-inner-resources">
+          <div class="dropdown-left">
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Blog</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <span class="dropdown-item-name">Customer Stories</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Partnerships</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Events</span>
+            </a>
+          </div>
+
+          <!-- Featured card 1: Sovereign Models (green gradient) -->
+          <div class="dropdown-res-card">
+            <a href="#" class="res-featured">
+              <div class="res-featured-img res-featured-img-green">
+                <span class="res-featured-img-text">Sovereign<br>Models</span>
+              </div>
+              <div class="res-featured-footer">
+                <span class="res-featured-title">Sovereign Models</span>
+                <span class="res-featured-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Featured card 2: Tata Capital x Sarvam (blue) -->
+          <div class="dropdown-res-card">
+            <a href="#" class="res-featured">
+              <div class="res-featured-img res-featured-img-blue">
+                <div class="tata-logo">
+                  <div class="tata-logo-bar"></div>
+                  <span class="tata-logo-text">TATA CAPITAL</span>
+                </div>
+              </div>
+              <div class="res-featured-footer">
+                <span class="res-featured-title">Tata Capital x Sarvam</span>
+                <span class="res-featured-arrow">↗</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Dropdown — 260px, 1-col list -->
+      <div class="nav-dropdown" id="dropdown-company" aria-hidden="true">
+        <div class="dropdown-inner dropdown-inner-narrow">
+          <div class="dropdown-left">
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#eef2ff;color:#6366f1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">About Us</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#f0fdf4;color:#22c55e">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Careers</span>
+            </a>
+            <a href="#" class="dropdown-item">
+              <div class="dropdown-item-icon" style="background:#fff7ed;color:#f97316">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
+              </div>
+              <span class="dropdown-item-name">Contact Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /header-inner -->
+
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-inner">
+        <div class="mobile-menu-links">
+          <button class="mobile-nav-item">Platform</button>
+          <button class="mobile-nav-item">Developers</button>
+          <button class="mobile-nav-item">Resources</button>
+          <button class="mobile-nav-item">Company</button>
+        </div>
+        <div class="mobile-menu-cta">
+          <button class="btn-dark btn-full">Sign up</button>
+          <button class="btn-light btn-full">Contact Us</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero-section" id="hero">
+
+      <div class="hero-content">
+        <div class="hero-inner">
+          <img src="https://assets.sarvam.ai/assets/motifs/ui/motif.svg" alt="" class="hero-motif" onerror="this.style.display='none'">
+
+          <div class="hero-eyebrow">
+            <div class="eyebrow-line"></div>
+            <p class="eyebrow-text">India's Sovereign AI Platform</p>
+            <div class="eyebrow-line"></div>
+          </div>
+
+          <div class="hero-heading-group">
+            <h1 class="hero-heading">AI for all from India</h1>
+            <p class="hero-subheading">
+              Built on sovereign compute. Powered by frontier-class models.<br class="br-desktop">
+              Delivering population-scale impact.
+            </p>
+          </div>
+
+          <div class="hero-buttons">
+            <button class="btn-dark btn-hero" id="hero-signup">Sign up</button>
+            <button class="btn-light btn-hero" id="hero-contact">Contact Us</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Carousel -->
+      <div class="logos-section">
+        <p class="logos-label">India builds with Sarvam</p>
+        <div class="logo-carousel-wrapper">
+          <div class="logo-carousel-track">
+            <div class="logo-carousel-inner" id="logo-inner">
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/lic.svg" alt="LIC"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/mahindra-finance.svg" alt="Mahindra Finance"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/sbi-life.svg" alt="SBI Life"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/tata-capital.svg" alt="Tata Capital"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/urban-company.svg" alt="Urban Company"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/aadhaar.svg" alt="Aadhaar"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/axis-bank.svg" alt="Axis Bank"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/cred.svg" alt="CRED"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/idfc.svg" alt="IDFC"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/infosys.svg" alt="Infosys"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/skill-india.svg" alt="Skill India"></div>
+              <!-- Duplicate for seamless loop -->
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/lic.svg" alt="LIC"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/mahindra-finance.svg" alt="Mahindra Finance"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/sbi-life.svg" alt="SBI Life"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/tata-capital.svg" alt="Tata Capital"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/urban-company.svg" alt="Urban Company"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/aadhaar.svg" alt="Aadhaar"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/axis-bank.svg" alt="Axis Bank"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/cred.svg" alt="CRED"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/idfc.svg" alt="IDFC"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/infosys.svg" alt="Infosys"></div>
+              <div class="logo-item"><img src="https://assets.sarvam.ai/assets/logos/customers/skill-india.svg" alt="Skill India"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PLAYGROUND -->
+    <section class="playground-section" id="playground">
+      <div class="playground-glow"></div>
+      <div class="section-container">
+        <div class="section-heading" data-reveal>
+          <h2 class="section-title">The AI Platform India Builds On</h2>
+        </div>
+        <div class="playground-card" data-reveal>
+          <div class="playground-tabs" role="tablist">
+            <button class="playground-tab active" role="tab" data-tab="tts" id="tab-tts">
+              <span class="tab-icon">🔊</span><span>Text to Speech</span>
+            </button>
+            <button class="playground-tab" role="tab" data-tab="stt" id="tab-stt">
+              <span class="tab-icon">🎤</span><span>Speech to Text</span>
+            </button>
+            <button class="playground-tab" role="tab" data-tab="translate" id="tab-translate">
+              <span class="tab-icon">🌐</span><span>Translate</span>
+            </button>
+            <button class="playground-tab" role="tab" data-tab="samvaad" id="tab-samvaad">
+              <span class="tab-icon">💬</span><span>Samvaad</span>
+            </button>
+          </div>
+          <div class="playground-content">
+            <!-- TTS -->
+            <div class="tab-panel active" id="panel-tts">
+              <div class="panel-layout">
+                <div class="panel-left">
+                  <h3 class="panel-title">Text to Speech</h3>
+                  <p class="panel-desc">Convert text to natural-sounding speech in 22 Indian languages with expressive, human-like voices.</p>
+                  <div class="panel-demo">
+                    <textarea class="demo-textarea" id="tts-input">नमस्ते! मैं सर्वम का वॉयस इंजन हूँ। मैं 22 भारतीय भाषाओं में बोल सकता हूँ।</textarea>
+                    <div class="demo-controls">
+                      <select class="demo-select" id="tts-lang">
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="bn">Bengali</option>
+                        <option value="mr">Marathi</option>
+                        <option value="gu">Gujarati</option>
+                      </select>
+                      <button class="btn-dark btn-play" id="tts-play">
+                        <span class="play-icon">▶</span> Play
+                      </button>
+                    </div>
+                    <div class="audio-waveform" id="tts-waveform">
+                      <div class="waveform-bars">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                      <span class="waveform-label">AI-generated voice</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel-right panel-info">
+                  <div class="info-badge"><span class="badge-icon">✦</span><span>22 Indian Languages</span></div>
+                  <div class="info-stats">
+                    <div class="stat-item"><span class="stat-num">22+</span><span class="stat-label">Languages</span></div>
+                    <div class="stat-item"><span class="stat-num">100+</span><span class="stat-label">Voices</span></div>
+                    <div class="stat-item"><span class="stat-num">&lt;300ms</span><span class="stat-label">Latency</span></div>
+                  </div>
+                  <div class="lang-pills">
+                    <span class="lang-pill">हिन्दी</span><span class="lang-pill">தமிழ்</span>
+                    <span class="lang-pill">తెలుగు</span><span class="lang-pill">ಕನ್ನಡ</span>
+                    <span class="lang-pill">മലയാളം</span><span class="lang-pill">বাংলা</span>
+                    <span class="lang-pill">मराठी</span><span class="lang-pill">ગુજરાતી</span>
+                    <span class="lang-pill">ਪੰਜਾਬੀ</span><span class="lang-pill">+ 13 more</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- STT -->
+            <div class="tab-panel" id="panel-stt">
+              <div class="panel-layout">
+                <div class="panel-left">
+                  <h3 class="panel-title">Speech to Text</h3>
+                  <p class="panel-desc">Industry-leading accuracy for transcribing spoken Indian languages with support for code-switching and accents.</p>
+                  <div class="panel-demo">
+                    <button class="stt-record-btn" id="stt-record"><span class="mic-icon">🎙</span><span>Tap to Record</span></button>
+                    <div class="stt-output" id="stt-output"><p class="stt-placeholder">Your transcription will appear here...</p></div>
+                  </div>
+                </div>
+                <div class="panel-right panel-info">
+                  <div class="info-badge"><span class="badge-icon">✦</span><span>Real-time Transcription</span></div>
+                  <div class="info-stats">
+                    <div class="stat-item"><span class="stat-num">95%+</span><span class="stat-label">Accuracy</span></div>
+                    <div class="stat-item"><span class="stat-num">Real-time</span><span class="stat-label">Streaming</span></div>
+                    <div class="stat-item"><span class="stat-num">Code-mix</span><span class="stat-label">Support</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Translate -->
+            <div class="tab-panel" id="panel-translate">
+              <div class="panel-layout">
+                <div class="panel-left">
+                  <h3 class="panel-title">Translate</h3>
+                  <p class="panel-desc">Accurate, context-aware translation between English and 22 Indian languages, preserving meaning and cultural nuance.</p>
+                  <div class="panel-demo">
+                    <div class="translate-demo">
+                      <div class="translate-box">
+                        <select class="demo-select-sm" id="translate-from"><option value="en">English</option><option value="hi">Hindi</option></select>
+                        <textarea class="demo-textarea-sm" id="translate-input">India is a land of diverse languages and cultures, united by its rich heritage and democratic values.</textarea>
+                      </div>
+                      <div class="translate-arrow">⇄</div>
+                      <div class="translate-box">
+                        <select class="demo-select-sm" id="translate-to"><option value="hi">Hindi</option><option value="ta">Tamil</option><option value="te">Telugu</option></select>
+                        <div class="translate-output" id="translate-output"><span>भारत विविध भाषाओं और संस्कृतियों की भूमि है, जो अपनी समृद्ध विरासत और लोकतांत्रिक मूल्यों से एकजुट है।</span></div>
+                      </div>
+                    </div>
+                    <button class="btn-dark" id="translate-btn">Translate</button>
+                  </div>
+                </div>
+                <div class="panel-right panel-info">
+                  <div class="info-badge"><span class="badge-icon">✦</span><span>Neural Translation</span></div>
+                  <div class="info-stats">
+                    <div class="stat-item"><span class="stat-num">22+</span><span class="stat-label">Languages</span></div>
+                    <div class="stat-item"><span class="stat-num">Cultural</span><span class="stat-label">Context-aware</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Samvaad -->
+            <div class="tab-panel" id="panel-samvaad">
+              <div class="panel-layout">
+                <div class="panel-left">
+                  <h3 class="panel-title">Samvaad</h3>
+                  <p class="panel-desc">Deploy intelligent voice agents that hold natural conversations in Indian languages at population scale.</p>
+                  <div class="panel-demo">
+                    <div class="samvaad-chat">
+                      <div class="chat-message agent"><span class="chat-avatar">🤖</span><div class="chat-bubble">नमस्ते! मैं आपकी कैसे मदद कर सकता हूँ?</div></div>
+                      <div class="chat-message user"><div class="chat-bubble">मुझे अपना लोन स्टेटस जानना है।</div><span class="chat-avatar">👤</span></div>
+                      <div class="chat-message agent"><span class="chat-avatar">🤖</span><div class="chat-bubble">ज़रूर! कृपया अपना अकाउंट नंबर बताएं।</div></div>
+                      <div class="chat-typing"><span class="chat-avatar">🤖</span><div class="typing-indicator"><span></span><span></span><span></span></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel-right panel-info">
+                  <div class="info-badge"><span class="badge-icon">✦</span><span>Voice AI Agents</span></div>
+                  <div class="samvaad-motifs">
+                    <div class="motif-card"><span class="motif-icon">🛒</span><span>Cart Recovery</span></div>
+                    <div class="motif-card"><span class="motif-icon">📅</span><span>Appointment Booking</span></div>
+                    <div class="motif-card"><span class="motif-icon">💳</span><span>Payment Follow-ups</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PRODUCTS -->
+    <section class="products-section" id="products">
+      <div class="section-container">
+        <div class="section-heading" data-reveal>
+          <span class="section-label">Products</span>
+          <h2 class="section-title">Full-stack AI. End to end.</h2>
+          <p class="section-subtitle">From raw audio to intelligent agents — every layer of the AI stack, built for India.</p>
+        </div>
+        <div class="products-grid" data-reveal>
+          <div class="product-card product-card-large">
+            <div class="product-card-content">
+              <div class="product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+              <span class="product-tag">Speech</span>
+              <h3 class="product-name">Sarvam Speech</h3>
+              <p class="product-desc">State-of-the-art speech recognition and synthesis for all 22 scheduled Indian languages.</p>
+              <a href="#" class="product-link">Explore Speech →</a>
+            </div>
+            <div class="product-visual product-visual-speech">
+              <div class="speech-viz">
+                <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+                <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+                <div class="viz-bar"></div><div class="viz-bar"></div><div class="viz-bar"></div>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card-content">
+              <div class="product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="product-tag">Agent</span>
+              <h3 class="product-name">Samvaad</h3>
+              <p class="product-desc">Deploy voice AI agents for automated customer conversations at scale.</p>
+              <a href="#" class="product-link">Explore Samvaad →</a>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card-content">
+              <div class="product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="2"/></svg></div>
+              <span class="product-tag">Language</span>
+              <h3 class="product-name">Translate</h3>
+              <p class="product-desc">Neural translation with cultural context across all major Indian languages.</p>
+              <a href="#" class="product-link">Explore Translate →</a>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-card-content">
+              <div class="product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/><line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" stroke-width="2"/><line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" stroke-width="2"/></svg></div>
+              <span class="product-tag">Model</span>
+              <h3 class="product-name">Sarvam-2B</h3>
+              <p class="product-desc">India's first openly available language model, fine-tuned for Indic languages.</p>
+              <a href="#" class="product-link">Explore Models →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: STATS -->
+    <section class="stats-section" id="stats">
+      <div class="section-container">
+        <div class="stats-heading" data-reveal>
+          <span class="section-label">Scale</span>
+          <h2 class="section-title">Built for population-scale impact</h2>
+        </div>
+        <div class="stats-grid" data-reveal>
+          <div class="stat-card"><div class="stat-card-num">1B+</div><div class="stat-card-label">Indians who can now access AI in their native language</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat-card"><div class="stat-card-num">22</div><div class="stat-card-label">Scheduled Indian languages supported across the platform</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat-card"><div class="stat-card-num">10M+</div><div class="stat-card-label">API calls served monthly by Sarvam's infrastructure</div></div>
+          <div class="stat-divider"></div>
+          <div class="stat-card"><div class="stat-card-num">100+</div><div class="stat-card-label">Enterprises and government organizations building with Sarvam</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CTA -->
+    <section class="cta-section" id="cta" data-reveal>
+      <div class="cta-glow"></div>
+      <div class="section-container">
+        <div class="cta-inner">
+          <div class="cta-motif">
+            <img src="https://assets.sarvam.ai/assets/motifs/ui/motif.svg" alt="" onerror="this.style.display='none'">
+          </div>
+          <h2 class="cta-heading">Build the future of India with AI</h2>
+          <p class="cta-subheading">Join hundreds of enterprises and developers building transformative AI experiences for India's 1.4 billion people.</p>
+          <div class="cta-buttons">
+            <button class="btn-dark btn-hero" id="cta-signup">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <!-- Animated circular gradient glow — grows from bottom on scroll -->
+    <div class="footer-glow" aria-hidden="true">
+      <div class="footer-glow-inner"></div>
+    </div>
+    <!-- Grid mesh overlay -->
+    <div class="footer-grid-mesh" aria-hidden="true"></div>
+    <div class="footer-container">
+        <div class="footer-top">
+          <!-- Brand -->
+          <div class="footer-brand">
+            <a href="#" class="footer-logo">
+              <span class="logo-text logo-text-footer">sarvam</span>
+            </a>
+            <p class="footer-tagline">AI for India starts here</p>
+            <div class="footer-badges">
+              <div class="footer-badge">
+                <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="6" fill="#f3f4f6"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-size="9" font-weight="600" fill="#374151">SOC 2</text></svg>
+              </div>
+              <div class="footer-badge">
+                <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="6" fill="#f3f4f6"/><text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle" font-size="7" font-weight="600" fill="#374151">AICPA SOC 2 TYPE 1</text></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Links -->
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h4 class="footer-col-title">Products</h4>
+              <ul class="footer-links">
+                <li><a href="#">Sarvam Samvaad</a></li>
+                <li><a href="#">Sarvam Studio</a></li>
+                <li><a href="#">Sarvam Akshar</a></li>
+                <li><a href="#">Sarvam Arya</a></li>
+                <li><a href="#">Sarvam Indus</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 class="footer-col-title">APIs</h4>
+              <ul class="footer-links">
+                <li><a href="#">Text to Speech</a></li>
+                <li><a href="#">Speech to Text</a></li>
+                <li><a href="#">Doc Digitisation</a></li>
+                <li><a href="#">Translation</a></li>
+                <li><a href="#">Dubbing</a></li>
+                <li><a href="#">Models</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 class="footer-col-title">Developers</h4>
+              <ul class="footer-links">
+                <li><a href="#">Documentation</a></li>
+                <li><a href="#">API Pricing</a></li>
+                <li><a href="#">Integrations</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 class="footer-col-title">Company</h4>
+              <ul class="footer-links">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Blogs</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">EULA</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 class="footer-col-title">Socials</h4>
+              <ul class="footer-links">
+                <li><a href="https://www.linkedin.com/company/sarvam-ai" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://x.com/SarvamAI" target="_blank" rel="noopener">X</a></li>
+                <li><a href="#" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://github.com/sarvamai" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="#" target="_blank" rel="noopener">Discord</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2025 Axonwise Private Limited. All rights reserved.</p>
+          <p class="footer-address">732, Chinmaya Mission Hospital Road, Indiranagar Stage 1, Bengaluru, Karnataka 560038</p>
+        </div>
+      </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
